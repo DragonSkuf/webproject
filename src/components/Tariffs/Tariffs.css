@@ -1,0 +1,308 @@
+.tariffs {
+  padding: 10rem 0;
+  background: var(--color-bg);
+}
+
+.tariffsHead {
+  text-align: center;
+  max-width: 60rem;
+  margin: 0 auto 6rem;
+}
+
+.tariffsTitle {
+  font-size: 3.6rem;
+  font-weight: 800;
+  color: var(--color-text-primary);
+  margin-bottom: 1.6rem;
+  letter-spacing: -0.05rem;
+}
+
+.tariffsSubtitle {
+  font-size: 1.6rem;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+.tariffsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.4rem;
+  align-items: start;
+}
+
+/* Card */
+.tariffsCard {
+  background: var(--color-bg-card);
+  border: 0.1rem solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 3.2rem 2.8rem;
+  position: relative;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.tariffsCardPopular {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 0.1rem var(--color-accent), var(--shadow-card);
+}
+
+.tariffsPopularBadge {
+  position: absolute;
+  top: -1.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--gradient-btn);
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  padding: 0.4rem 1.6rem;
+  border-radius: 2rem;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.05rem;
+}
+
+.tariffsPlanName {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 0.4rem;
+}
+
+.tariffsPlanDesc {
+  font-size: 1.4rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 2.4rem;
+}
+
+/* Price */
+.tariffsPriceWrap {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin-bottom: 3.2rem;
+}
+
+.tariffsCurrency {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.tariffsPrice {
+  font-size: 4.8rem;
+  font-weight: 800;
+  color: var(--color-text-primary);
+  line-height: 1;
+}
+
+.tariffsCardPopular .tariffsPrice,
+.tariffsCardPopular .tariffsCurrency {
+  color: var(--color-accent);
+}
+
+.tariffsPeriod {
+  font-size: 1.4rem;
+  color: var(--color-text-secondary);
+}
+
+/* Features list */
+.tariffsFeatures {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin-bottom: 3.2rem;
+}
+
+.tariffsFeature {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.4rem;
+  color: var(--color-text-secondary);
+}
+
+.tariffsCheck {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  background: var(--color-accent-dim);
+  border-radius: 50%;
+  flex-shrink: 0;
+  color: var(--color-accent);
+}
+
+.tariffsCheck svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Button */
+.tariffsBtn {
+  width: 100%;
+  padding: 1.3rem;
+  border-radius: var(--radius-md);
+  font-size: 1.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.tariffsBtnPrimary {
+  background: var(--gradient-btn);
+  color: #fff;
+  border: none;
+}
+
+.tariffsBtnPrimary:hover {
+  opacity: 0.88;
+  transform: translateY(-0.1rem);
+}
+
+.tariffsBtnGhost {
+  background: transparent;
+  color: var(--color-text-primary);
+  border: 0.1rem solid var(--color-border);
+}
+
+.tariffsBtnGhost:hover {
+  border-color: var(--color-accent);
+  background: var(--color-accent-dim);
+  color: var(--color-accent);
+}
+
+/* Key popup */
+.tariffsKeyOverlay {
+  position: fixed;
+  inset: 0;
+  background: var(--color-overlay);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.4rem;
+  animation: fadeIn 0.15s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.tariffsKeyPopup {
+  position: relative;
+  background: var(--color-bg-card);
+  border: 0.1rem solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 4rem 3.2rem 3.2rem;
+  max-width: 42rem;
+  width: 100%;
+  text-align: center;
+  box-shadow: var(--shadow-card-hover);
+  animation: slideUp 0.2s ease;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(1.6rem); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.tariffsKeyClose {
+  position: absolute;
+  top: 1.4rem;
+  right: 1.4rem;
+  width: 3.2rem;
+  height: 3.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: color 0.15s, background 0.15s;
+}
+
+.tariffsKeyClose:hover {
+  color: var(--color-text-primary);
+  background: var(--color-accent-dim);
+}
+
+.tariffsKeyClose svg {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+.tariffsKeyIcon {
+  width: 6rem;
+  height: 6rem;
+  background: var(--color-accent-dim);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 2rem;
+  color: var(--color-accent);
+}
+
+.tariffsKeyIcon svg {
+  width: 2.8rem;
+  height: 2.8rem;
+}
+
+.tariffsKeyTitle {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 1rem;
+}
+
+.tariffsKeyText {
+  font-size: 1.5rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 2.8rem;
+  line-height: 1.6;
+}
+
+.tariffsKeyBtn {
+  width: 100%;
+  padding: 1.3rem 2.4rem;
+  background: var(--gradient-btn);
+  border: none;
+  border-radius: var(--radius-md);
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.tariffsKeyBtn:hover {
+  opacity: 0.88;
+  transform: translateY(-0.1rem);
+}
+
+/* Responsive */
+@media (max-width: 96rem) {
+  .tariffsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 64rem) {
+  .tariffs {
+    padding: 7rem 0;
+  }
+
+  .tariffsTitle {
+    font-size: 2.8rem;
+  }
+
+  .tariffsGrid {
+    grid-template-columns: 1fr;
+    max-width: 44rem;
+    margin: 0 auto;
+  }
+}

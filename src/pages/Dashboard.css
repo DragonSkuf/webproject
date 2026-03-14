@@ -1,0 +1,894 @@
+.dashboardPage {
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+
+.dashboardWrap {
+  display: flex;
+  gap: 3.2rem;
+  padding-top: calc(6.4rem + 7rem);
+  padding-bottom: 6rem;
+  align-items: flex-start;
+}
+
+/* Sidebar */
+.dashboardSidebar {
+  width: 25rem;
+  flex-shrink: 0;
+  background: var(--color-bg-card);
+  border: 0.1rem solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 2.8rem 2rem;
+  position: sticky;
+  top: calc(6.4rem + 2rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.dashboardSidebarAvatar {
+  width: 6.4rem;
+  height: 6.4rem;
+  background: var(--gradient-btn);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.8rem;
+}
+
+.dashboardSidebarName {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.dashboardSidebarEmail {
+  font-size: 1.3rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 1.6rem;
+}
+
+.dashboardSidebarNav {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 1.2rem;
+}
+
+.dashboardSidebarLink {
+  width: 100%;
+  padding: 1rem 1.4rem;
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  font-size: 1.4rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.dashboardSidebarLink:hover {
+  background: var(--color-accent-dim);
+  color: var(--color-text-primary);
+}
+
+.dashboardSidebarLinkActive {
+  background: var(--color-accent-dim);
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+/* Main area */
+.dashboardMain {
+  flex: 1;
+  min-width: 0;
+  min-height: calc(100vh - 6.4rem - 7rem - 6rem);
+}
+
+.dashboardSection {
+  background: var(--color-bg-card);
+  border: 0.1rem solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 3.2rem;
+}
+
+.dashboardSectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  margin-bottom: 3.2rem;
+}
+
+.dashboardSectionTitle {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+/* Profile info */
+.dashboardProfileInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 4rem;
+}
+
+.dashboardInfoRow {
+  display: flex;
+  align-items: center;
+  padding: 1.6rem 0;
+  border-bottom: 0.1rem solid var(--color-border);
+  gap: 2rem;
+}
+
+.dashboardInfoRow:first-child {
+  border-top: 0.1rem solid var(--color-border);
+}
+
+.dashboardInfoLabel {
+  font-size: 1.4rem;
+  color: var(--color-text-secondary);
+  width: 18rem;
+  flex-shrink: 0;
+}
+
+.dashboardInfoValue {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+/* Form */
+.dashboardForm {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+
+.dashboardField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.dashboardLabel {
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.dashboardInput {
+  background: var(--color-bg-input);
+  border: 0.1rem solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.2rem 1.6rem;
+  font-size: 1.5rem;
+  color: var(--color-text-primary);
+  width: 100%;
+  max-width: 44rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.dashboardInput:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 0.3rem var(--color-accent-dim);
+}
+
+.dashboardFormActions {
+  display: flex;
+  gap: 1.2rem;
+}
+
+/* Buttons */
+.dashboardBtnPrimary {
+  padding: 1rem 2.4rem;
+  background: var(--gradient-btn);
+  border: none;
+  border-radius: var(--radius-md);
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.dashboardBtnPrimary:hover:not(:disabled) { opacity: 0.88; }
+.dashboardBtnPrimary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.dashboardBtnOutline {
+  padding: 1rem 2.4rem;
+  background: none;
+  border: 0.1rem solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-size: 1.4rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.dashboardBtnOutline:hover {
+  border-color: var(--color-accent);
+  background: var(--color-accent-dim);
+  color: var(--color-accent);
+}
+
+.dashboardBtnDanger {
+  padding: 1rem 2.4rem;
+  background: rgba(239, 68, 68, 0.1);
+  border: 0.1rem solid rgba(239, 68, 68, 0.3);
+  border-radius: var(--radius-md);
+  color: var(--color-danger);
+  font-size: 1.4rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.dashboardBtnDanger:hover {
+  background: rgba(239, 68, 68, 0.18);
+  border-color: var(--color-danger);
+}
+
+/* Danger zone */
+.dashboardDangerZone {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 2.4rem;
+  border-top: 0.1rem solid var(--color-border);
+}
+
+/* Error */
+.dashboardError {
+  background: rgba(239, 68, 68, 0.1);
+  border: 0.1rem solid rgba(239, 68, 68, 0.3);
+  border-radius: var(--radius-md);
+  padding: 1.2rem 1.6rem;
+  font-size: 1.4rem;
+  color: var(--color-danger);
+}
+
+/* Access key card */
+.dashboardKeyCard {
+  background: linear-gradient(135deg, rgba(45, 212, 191, 0.08) 0%, rgba(45, 212, 191, 0.03) 100%);
+  border: 0.1rem solid rgba(45, 212, 191, 0.3);
+  border-radius: var(--radius-lg);
+  padding: 2rem 2.4rem;
+  margin-bottom: 3.2rem;
+}
+
+.dashboardKeyCardTop {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.4rem;
+  margin-bottom: 1.6rem;
+}
+
+.dashboardKeyCardIcon {
+  width: 4rem;
+  height: 4rem;
+  background: var(--color-accent-dim);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--color-accent);
+}
+
+.dashboardKeyCardIcon svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.dashboardKeyCardLabel {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 0.3rem;
+}
+
+.dashboardKeyCardHint {
+  font-size: 1.2rem;
+  color: var(--color-text-secondary);
+}
+
+.dashboardKeyCardBody {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.dashboardKeyValue {
+  font-family: 'Courier New', monospace;
+  font-size: 1.5rem;
+  color: var(--color-accent);
+  background: var(--color-bg);
+  border: 0.1rem solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 1.4rem;
+  letter-spacing: 0.08em;
+  user-select: all;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboardKeyCopy {
+  padding: 0.8rem 1.8rem;
+  background: var(--gradient-btn);
+  border: none;
+  border-radius: var(--radius-md);
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: opacity 0.2s;
+}
+
+.dashboardKeyCopy:hover { opacity: 0.88; }
+
+.dashboardKeyCopyCopied {
+  background: rgba(34, 197, 94, 0.2);
+  color: var(--color-success);
+  border: 0.1rem solid rgba(34, 197, 94, 0.4);
+}
+
+/* Subscription card */
+.dashboardSubCard {
+  background: var(--color-bg-secondary);
+  border: 0.1rem solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 2.4rem;
+}
+
+.dashboardSubHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.6rem;
+  margin-bottom: 2.4rem;
+  padding-bottom: 2.4rem;
+  border-bottom: 0.1rem solid var(--color-border);
+}
+
+.dashboardSubPlan {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--color-text-primary);
+  line-height: 1.1;
+  margin-bottom: 0.4rem;
+}
+
+.dashboardSubPrice {
+  font-size: 1.5rem;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.dashboardSubStatus {
+  padding: 0.4rem 1.2rem;
+  border-radius: 2rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  white-space: nowrap;
+  margin-top: 0.4rem;
+}
+
+.dashboardSubStatusActive {
+  background: rgba(34, 197, 94, 0.15);
+  color: var(--color-success);
+}
+
+.dashboardSubStatusExpired,
+.dashboardSubStatusCancelled {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--color-danger);
+}
+
+.dashboardSubFeatures {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2.4rem;
+  flex-wrap: wrap;
+}
+
+.dashboardSubFeature {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 1.4rem;
+  color: var(--color-text-secondary);
+  background: var(--color-bg);
+  border: 0.1rem solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.6rem;
+}
+
+.dashboardSubFeature svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.dashboardSubFeature strong {
+  color: var(--color-text-primary);
+}
+
+.dashboardSubDates {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Days remaining */
+.dashboardSubDays {
+  background: var(--color-bg);
+  border: 0.1rem solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.6rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.dashboardSubDaysTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.dashboardSubDaysLabel {
+  font-size: 1.3rem;
+  color: var(--color-text-secondary);
+}
+
+.dashboardSubDaysCount {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--color-accent);
+}
+
+.dashboardSubDaysCountWarn {
+  color: var(--color-danger);
+}
+
+.dashboardSubDaysBar {
+  height: 0.6rem;
+  background: var(--color-border);
+  border-radius: 3rem;
+  overflow: hidden;
+  margin-bottom: 0.8rem;
+}
+
+.dashboardSubDaysFill {
+  height: 100%;
+  background: var(--gradient-btn);
+  border-radius: 3rem;
+  transition: width 0.4s ease;
+}
+
+.dashboardSubDaysFillWarn {
+  background: linear-gradient(90deg, #ef4444, #f97316);
+}
+
+.dashboardSubDaysDates {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.2rem;
+  color: var(--color-text-secondary);
+}
+
+/* Empty subscription */
+.dashboardEmptySub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6rem;
+  padding: 5rem 2rem;
+  text-align: center;
+}
+
+.dashboardEmptySub svg {
+  width: 5.6rem;
+  height: 5.6rem;
+  color: var(--color-border);
+}
+
+.dashboardEmptySub p {
+  font-size: 1.6rem;
+  color: var(--color-text-secondary);
+}
+
+.dashboardEmptySub .dashboardBtnPrimary {
+  text-decoration: none;
+  display: inline-block;
+}
+
+/* Table */
+.dashboardTableWrap {
+  overflow-x: auto;
+}
+
+.dashboardTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.4rem;
+}
+
+.dashboardTable th {
+  text-align: left;
+  padding: 1.2rem 1.6rem;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+  border-bottom: 0.1rem solid var(--color-border);
+}
+
+.dashboardTable td {
+  padding: 1.4rem 1.6rem;
+  color: var(--color-text-primary);
+  border-bottom: 0.1rem solid var(--color-border);
+}
+
+.dashboardTable tr:last-child td {
+  border-bottom: none;
+}
+
+.dashboardTable tbody tr:hover td {
+  background: var(--color-accent-dim);
+}
+
+/* Empty */
+.dashboardEmpty {
+  text-align: center;
+  font-size: 1.5rem;
+  color: var(--color-text-secondary);
+  padding: 4rem 0;
+}
+
+/* Spinner */
+.dashboardSpinner {
+  width: 3.6rem;
+  height: 3.6rem;
+  border: 0.3rem solid var(--color-border);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 4rem auto;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Modal confirm */
+.modalConfirmText {
+  font-size: 1.5rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 2.4rem;
+  line-height: 1.6;
+}
+
+.modalConfirmActions {
+  display: flex;
+  gap: 1.2rem;
+}
+
+/* Connections — traffic stats */
+.connStats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.6rem;
+  margin-bottom: 3.2rem;
+}
+
+.connStatCard {
+  background: var(--color-bg-secondary);
+  border: 0.1rem solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.8rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.connStatCardIcon {
+  width: 4rem;
+  height: 4rem;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.connStatCardIcon svg {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+.connStatCardIconRecv {
+  background: rgba(34, 197, 94, 0.12);
+  color: var(--color-success);
+}
+
+.connStatCardIconSent {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--color-danger);
+}
+
+.connStatCardIconTotal {
+  background: var(--color-accent-dim);
+  color: var(--color-accent);
+}
+
+.connStatCardLabel {
+  font-size: 1.2rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 0.3rem;
+}
+
+.connStatCardValue {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+/* Connections — block */
+.connBlock {
+  margin-bottom: 3.2rem;
+}
+
+.connBlock:last-child {
+  margin-bottom: 0;
+}
+
+.connBlockTitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 1.6rem;
+}
+
+/* Connections — servers grid */
+.connServersGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
+  gap: 1.4rem;
+}
+
+.connServerCard {
+  background: var(--color-bg-secondary);
+  border: 0.1rem solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.6rem 1.8rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.connServerCard:hover {
+  border-color: var(--color-border-hover);
+  box-shadow: var(--shadow-card);
+}
+
+.connServerCardInactive {
+  opacity: 0.5;
+}
+
+.connServerCardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+
+.connServerCardCountry {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.connServerCardCity {
+  font-size: 1.2rem;
+  color: var(--color-text-secondary);
+  margin-top: 0.2rem;
+}
+
+.connServerCardStatus {
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 0.3rem 0.8rem;
+  border-radius: 2rem;
+  white-space: nowrap;
+}
+
+.connServerCardStatusOnline {
+  background: rgba(34, 197, 94, 0.12);
+  color: var(--color-success);
+}
+
+.connServerCardStatusOffline {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--color-danger);
+}
+
+.connServerCardLoadRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.2rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 0.6rem;
+}
+
+.connServerCardLoadPct {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.connServerCardLoadBar {
+  height: 0.4rem;
+  background: var(--color-border);
+  border-radius: 2rem;
+  overflow: hidden;
+}
+
+.connServerCardLoadFill {
+  height: 100%;
+  background: var(--gradient-btn);
+  border-radius: 2rem;
+  transition: width 0.4s ease;
+}
+
+.connServerCardLoadFillMid {
+  background: linear-gradient(90deg, #f59e0b, #f97316);
+}
+
+.connServerCardLoadFillWarn {
+  background: linear-gradient(90deg, #ef4444, #f97316);
+}
+
+/* Responsive */
+@media (max-width: 76rem) {
+  .dashboardWrap {
+    flex-direction: column;
+    gap: 2rem;
+    padding-top: calc(6.4rem + 4rem);
+    padding-bottom: 4rem;
+  }
+
+  .dashboardSidebar {
+    width: 100%;
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1.2rem;
+    padding: 2rem;
+  }
+
+  .dashboardSidebarAvatar {
+    width: 4.8rem;
+    height: 4.8rem;
+    font-size: 1.8rem;
+    margin-bottom: 0;
+  }
+
+  .dashboardSidebarName {
+    font-size: 1.5rem;
+  }
+
+  .dashboardSidebarEmail {
+    margin-bottom: 0;
+    font-size: 1.2rem;
+  }
+
+  .dashboardSidebarNav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 0;
+    width: 100%;
+    gap: 0.4rem;
+  }
+
+  .dashboardSidebarLink {
+    width: auto;
+    padding: 0.8rem 1.2rem;
+  }
+
+  .dashboardMain {
+    min-height: unset;
+  }
+}
+
+@media (max-width: 56rem) {
+  .dashboardSectionHead {
+    flex-wrap: wrap;
+    gap: 1.2rem;
+  }
+
+  .dashboardInfoRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+    padding: 1.2rem 0;
+  }
+
+  .dashboardInfoLabel {
+    width: auto;
+  }
+
+  .dashboardDangerZone {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.2rem;
+  }
+
+  .dashboardSubHeader {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 48rem) {
+  .dashboardWrap {
+    padding-top: calc(6.4rem + 2.4rem);
+    padding-bottom: 3.2rem;
+  }
+
+  .dashboardSection {
+    padding: 1.6rem;
+  }
+
+  .dashboardKeyCard {
+    padding: 1.6rem;
+  }
+
+  .dashboardKeyCardBody {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dashboardKeyCopy {
+    width: 100%;
+  }
+
+  .connStats {
+    grid-template-columns: 1fr;
+  }
+
+  .connServersGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboardSubFeatures {
+    gap: 1rem;
+  }
+
+  .dashboardFormActions {
+    flex-direction: column;
+  }
+
+  .dashboardBtnPrimary,
+  .dashboardBtnOutline {
+    width: 100%;
+    text-align: center;
+  }
+}

@@ -1,0 +1,120 @@
+.faq {
+  padding: 10rem 0 4rem;
+  background: var(--color-bg);
+}
+
+.faqHead {
+  text-align: center;
+  max-width: 60rem;
+  margin: 0 auto 6rem;
+}
+
+.faqTitle {
+  font-size: 3.6rem;
+  font-weight: 800;
+  color: var(--color-text-primary);
+  margin-bottom: 1.6rem;
+  letter-spacing: -0.05rem;
+}
+
+.faqSubtitle {
+  font-size: 1.6rem;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+.faqList {
+  max-width: 76rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.faqItem {
+  background: var(--color-bg-card);
+  border: 0.1rem solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.faqItemOpen {
+  border-color: var(--color-border-hover);
+}
+
+.faqQuestion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  width: 100%;
+  padding: 2rem 2.4rem;
+  background: none;
+  border: none;
+  color: var(--color-text-primary);
+  font-size: 1.6rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.faqItemOpen .faqQuestion {
+  color: var(--color-accent);
+}
+
+.faqChevron {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+  transition: transform 0.3s ease;
+}
+
+.faqChevron svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.faqItemOpen .faqChevron {
+  transform: rotate(180deg);
+  color: var(--color-accent);
+}
+
+.faqAnswer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.35s ease;
+}
+
+.faqItemOpen .faqAnswer {
+  max-height: 30rem;
+}
+
+.faqAnswer p {
+  padding: 0 2.4rem 2rem;
+  font-size: 1.5rem;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+/* Responsive */
+@media (max-width: 64rem) {
+  .faq {
+    padding: 7rem 0;
+  }
+
+  .faqTitle {
+    font-size: 2.8rem;
+  }
+
+  .faqQuestion {
+    font-size: 1.5rem;
+    padding: 1.6rem 2rem;
+  }
+
+  .faqAnswer p {
+    padding: 0 2rem 1.6rem;
+  }
+}
